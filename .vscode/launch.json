@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run FileSure Company Search",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/serve.js",
+      "cwd": "${workspaceFolder}",
+      "console": "internalConsole",
+      "env": { "PORT": "5174" },
+      "skipFiles": ["<node_internals>/**"]
+    }
+  ]
+}

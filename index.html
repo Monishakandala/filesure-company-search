@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f5f9" />
+    <meta name="description" content="Search the company register by name, previous name or company number." />
+    <link rel="icon" type="image/svg+xml" href="./assets/mark.svg" />
+    <link rel="stylesheet" href="./assets/styles.css" />
+    <title>Company Search · FileSure</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#search">Skip to search</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="./" aria-label="FileSure Company Search home">
+          <img src="./assets/mark.svg" width="36" height="36" alt="" />
+          <span>FileSure</span>
+        </a>
+        <span class="header-divider" aria-hidden="true"></span>
+        <span class="header-section">Company register</span>
+        <span class="demo-label"><span class="demo-dot"></span> Assessment demo</span>
+      </div>
+    </header>
+    <main class="shell">
+      <section class="intro" aria-labelledby="page-title">
+        <div class="eyebrow"><span class="eyebrow-line"></span> COMPANY DIRECTORY</div>
+        <h1 id="page-title">Company search</h1>
+        <p class="intro-copy">Find a company by its current name, previous name, or company number. Small spelling mistakes are welcome.</p>
+        <form id="search-form" role="search" class="search-form">
+          <label class="sr-only" for="search">Company name or number</label>
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+          <input id="search" type="search" placeholder="Search company name or number" autocomplete="off" spellcheck="false" maxlength="200" />
+          <button id="clear-search" class="clear-search" type="button" aria-label="Clear search" hidden>×</button>
+          <kbd id="shortcut" aria-hidden="true">/</kbd>
+        </form>
+        <div class="examples"><span>Try a search</span><button type="button" data-example="Bluepeak">Bluepeak</button><button type="button" data-example="Everline Foods">Everline Foods</button><button type="button" id="number-example">Company number</button></div>
+      </section>
+      <section class="directory" aria-label="Company results">
+        <aside class="filters" aria-labelledby="filter-title">
+          <div class="filter-heading">
+            <h2 id="filter-title">Filters</h2>
+            <button class="text-button" id="reset-filters" type="button" disabled>Reset</button>
+          </div>
+          <label for="state">State</label>
+          <select id="state"><option value="">All states</option></select>
+          <label for="status">Company status</label>
+          <select id="status"><option value="">All statuses</option></select>
+          <div class="filter-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v2"/></svg>
+            <p>Filters apply to your search results.</p>
+          </div>
+        </aside>
+        <div class="results">
+          <div class="results-toolbar">
+            <div><h2 id="results-title">Companies</h2><p id="result-count" role="status" aria-live="polite">Loading company register…</p></div>
+            <div class="sort-control"><label for="sort">Sort by</label><select id="sort"><option value="relevance">Relevance</option><option value="name">Name A–Z</option><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></div>
+          </div>
+          <div id="result-list" class="result-list" aria-labelledby="results-title"></div>
+          <div id="empty" class="empty" hidden>
+            <div class="empty-icon" aria-hidden="true">⌕</div>
+            <h3>No companies found</h3>
+            <p>Check the spelling, try a shorter name or company number, or clear the filters.</p>
+            <button class="primary-button" id="clear-all" type="button">Clear search and filters</button>
+          </div>
+          <div id="error" class="empty" hidden><h3>Unable to load the register</h3><p>Please check your connection and try again.</p><button class="primary-button" id="retry" type="button">Try again</button></div>
+          <nav id="pagination" class="pagination" aria-label="Results pages" hidden>
+            <button id="previous" type="button">← Previous</button><span id="page-label"></span><button id="next" type="button">Next →</button>
+          </nav>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><div>FileSure · Company Search <span>Assessment dataset · Fictional companies</span></div></footer>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
